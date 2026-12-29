@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Álbum de recuerdos de 25 meses">
+  <defs>
+    <linearGradient id="papel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCF8F1"/>
+      <stop offset="0.55" stop-color="#F7EEE3"/>
+      <stop offset="1" stop-color="#F0E3D7"/>
+    </linearGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#F9E7E3"/>
+      <stop offset="1" stop-color="#EED7D0"/>
+    </linearGradient>
+    <linearGradient id="cinta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EBCFD2" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#E2BFC3" stop-opacity="0.72"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#6D5952" flood-opacity="0.14"/>
+    </filter>
+    <filter id="sombraSuave" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#6D5952" flood-opacity="0.11"/>
+    </filter>
+    <pattern id="lineas" width="900" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 29.5 H900" stroke="#BFA99C" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+    <pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.6" fill="#A98C7E" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <!-- Papel de álbum -->
+  <rect width="900" height="600" fill="url(#papel)"/>
+  <rect width="900" height="600" fill="url(#lineas)"/>
+  <rect width="900" height="600" fill="url(#puntos)"/>
+  <rect x="24" y="24" width="852" height="552" rx="5" fill="none" stroke="#D7C0B3" stroke-width="1.5"/>
+  <rect x="34" y="34" width="832" height="532" rx="3" fill="none" stroke="#D7C0B3" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 6"/>
+
+  <!-- Cinta washi en las esquinas -->
+  <g transform="translate(18 18) rotate(-28)">
+    <rect x="-12" y="0" width="92" height="22" rx="1" fill="url(#cinta)"/>
+    <path d="M-12 7 H80 M-12 15 H80" stroke="#FFFDF9" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+  <g transform="translate(886 582) rotate(-28)">
+    <rect x="-80" y="-22" width="92" height="22" rx="1" fill="url(#cinta)"/>
+    <path d="M-80 -15 H12 M-80 -7 H12" stroke="#FFFDF9" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+
+  <!-- Encabezado editorial -->
+  <path d="M64 62 H252" stroke="#A2474E" stroke-width="1.2" stroke-opacity="0.55"/>
+  <circle cx="264" cy="62" r="2.8" fill="#A2474E" fill-opacity="0.7"/>
+  <text x="64" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="4.5" fill="#8A6E62">UN POQUITO DE NOSOTROS</text>
+
+  <!-- Hilo punteado que recorre el álbum -->
+  <path d="M330 470 C400 520 470 516 540 466 C580 438 620 430 660 442" fill="none" stroke="#A2474E" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+
+  <!-- Cinta de papel cereza que sale de detrás del 25 -->
+  <path d="M60 320 C110 296 160 296 214 322" fill="none" stroke="#A2474E" stroke-width="10" stroke-opacity="0.18" stroke-linecap="round"/>
+  <path d="M60 320 C110 296 160 296 214 322" fill="none" stroke="#A2474E" stroke-width="1.4" stroke-opacity="0.45"/>
+
+  <!-- Bloque protagonista "25 MESES" -->
+  <g transform="translate(78 268)">
+    <text x="6" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="172" fill="none" stroke="#C89CA1" stroke-opacity="0.35" stroke-width="1.2" letter-spacing="-4">25</text>
+    <text x="0" y="0" font-family="Georgia, 'Times New Roman', serif" font-size="172" fill="#A2474E" letter-spacing="-4">25</text>
+    <path d="M6 26 H244" stroke="#A2474E" stroke-width="1.3" stroke-opacity="0.6"/>
+    <text x="8" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="12" fill="#6D5952">MESES</text>
+    <text x="8" y="104" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20" fill="#8A6E62">de risas, de calma, de nosotros</text>
+  </g>
+
+  <!-- Nota escrita a mano bajo el 25 -->
+  <g transform="translate(78 402) rotate(-2)" filter="url(#sombraSuave)">
+    <rect x="0" y="0" width="216" height="54" rx="3" fill="#FFFDF9" stroke="#E2CFC3" stroke-width="1"/>
+    <path d="M16 20 H132 M16 36 H172" stroke="#D8C3B6" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="16" y="47" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#A2474E">todavía te elegiría a vos</text>
+    <rect x="176" y="-7" width="34" height="14" rx="1" fill="url(#cinta)" transform="rotate(6 193 0)"/>
+  </g>
+
+  <!-- Ticket perforado de la fecha -->
+  <g transform="translate(78 476) rotate(-2)" filter="url(#sombraSuave)">
+    <rect x="0" y="0" width="266" height="74" rx="5" fill="#FFFDF9" stroke="#DECBC0" stroke-width="1.2"/>
+    <line x1="192" y1="8" x2="192" y2="66" stroke="#D8C3B6" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <circle cx="0" cy="37" r="6" fill="#F5EBE0"/>
+    <circle cx="266" cy="37" r="6" fill="#F5EBE0"/>
+    <text x="18" y="28" font-family="Georgia, serif" font-size="11" letter-spacing="2.4" fill="#9E887C">GUARDADO CON CARIÑO · Nº 25</text>
+    <text x="18" y="55" font-family="Georgia, serif" font-size="20" fill="#A2474E">28 · 11 · 2024</text>
+    <text x="206" y="34" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#8A6E62">siempre</text>
+    <text x="206" y="52" font-family="Georgia, serif" font-size="10" letter-spacing="1.5" fill="#9E887C">vos</text>
+  </g>
+
+  <!-- Sello circular "25 meses" -->
+  <g transform="translate(374 506) rotate(11)" opacity="0.78">
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#A2474E" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#A2474E" stroke-width="1"/>
+    <text x="0" y="-6" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#A2474E">25</text>
+    <text x="0" y="11" text-anchor="middle" font-family="Georgia, serif" font-size="9" letter-spacing="2" fill="#8A6E62">MESES</text>
+    <text x="0" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" letter-spacing="1.5" fill="#8A6E62">28·12·2026</text>
+  </g>
+
+  <!-- Fotografía impresa 1: dos tazas y luz de tarde -->
+  <g transform="translate(492 70) rotate(3 165 190)" filter="url(#sombra)">
+    <rect x="0" y="0" width="330" height="378" rx="3" fill="#FFFDF9" stroke="#E3D4C9" stroke-width="1.2"/>
+    <rect x="20" y="20" width="290" height="268" fill="url(#luz)"/>
+    <!-- Luz de ventana -->
+    <path d="M20 20 L140 20 L86 288 L20 288 Z" fill="#FFF8F1" opacity="0.45"/>
+    <rect x="200" y="42" width="86" height="116" rx="2" fill="#FBF4EC" stroke="#D9C2B5" stroke-width="1.2"/>
+    <line x1="243" y1="42" x2="243" y2="158" stroke="#D9C2B5" stroke-width="1"/>
+    <line x1="200" y1="100" x2="286" y2="100" stroke="#D9C2B5" stroke-width="1"/>
+    <!-- Mesa -->
+    <path d="M20 210 H310 V288 H20Z" fill="#E8D4C8"/>
+    <path d="M20 210 H310" stroke="#C9AEA0" stroke-width="1.5"/>
+    <path d="M42 232 H122 M250 244 H294" stroke="#C9AEA0" stroke-opacity="0.45" stroke-width="1"/>
+    <!-- Servilleta doblada -->
+    <path d="M62 224 L112 218 L126 236 L74 244 Z" fill="#FFFDF9" stroke="#DFCBC0" stroke-width="1"/>
+    <!-- Taza 1 -->
+    <g transform="translate(76 168)">
+      <ellipse cx="28" cy="66" rx="36" ry="6" fill="#C7A89B" opacity="0.28"/>
+      <path d="M0 0 H56 V40 C56 52 45 60 28 60 C11 60 0 52 0 40Z" fill="#FFFDF9" stroke="#A2474E" stroke-width="2"/>
+      <path d="M56 10 C73 10 73 38 56 38" fill="none" stroke="#A2474E" stroke-width="2"/>
+      <ellipse cx="28" cy="0" rx="28" ry="6.5" fill="#EED9D6" stroke="#A2474E" stroke-width="1.5"/>
+      <path d="M14 -14 C8 -24 20 -28 14 -42" fill="none" stroke="#A2474E" stroke-opacity="0.42" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M34 -12 C28 -22 40 -26 34 -40" fill="none" stroke="#A2474E" stroke-opacity="0.32" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <!-- Taza 2 -->
+    <g transform="translate(164 180)">
+      <ellipse cx="25" cy="60" rx="32" ry="5" fill="#C7A89B" opacity="0.25"/>
+      <path d="M0 0 H50 V36 C50 47 40 54 25 54 C10 54 0 47 0 36Z" fill="#F3DDE0" stroke="#A2474E" stroke-width="2"/>
+      <path d="M50 9 C65 9 65 34 50 34" fill="none" stroke="#A2474E" stroke-width="2"/>
+      <ellipse cx="25" cy="0" rx="25" ry="5.5" fill="#FFFDF9" stroke="#A2474E" stroke-width="1.5"/>
+      <path d="M20 -12 C14 -22 26 -26 20 -38" fill="none" stroke="#A2474E" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <!-- Cucharita -->
+    <path d="M232 254 L276 246" stroke="#A88C7E" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="280" cy="245" rx="6" ry="3.5" transform="rotate(-10 280 245)" fill="#C8AFA3"/>
+    <!-- Ramita en la mesa -->
+    <g transform="translate(252 222)">
+      <path d="M0 12 C4 -8 10 -26 18 -40" fill="none" stroke="#9C7C6E" stroke-width="1.6"/>
+      <circle cx="18" cy="-42" r="5" fill="#A2474E" opacity="0.78"/>
+      <path d="M7 -10 C-5 -14 -8 -22 -4 -28 C4 -25 9 -17 7 -10Z" fill="#E7C8CA" stroke="#C89CA1" stroke-width="1"/>
+    </g>
+    <!-- Pie de foto -->
+    <text x="165" y="332" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="23" fill="#6D5952">un cafecito y vos</text>
+    <text x="165" y="356" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="3.2" fill="#9E887C">28 · 11 · 2024</text>
+  </g>
+
+  <!-- Fotografía impresa 2: flores prensadas, superpuesta -->
+  <g transform="translate(396 236) rotate(-6 90 110)" filter="url(#sombra)">
+    <rect x="0" y="0" width="184" height="216" rx="3" fill="#FFFDF9" stroke="#E3D4C9" stroke-width="1.2"/>
+    <rect x="14" y="14" width="156" height="156" fill="#F4E6DA" stroke="#E2CFC2" stroke-width="1"/>
+    <!-- Ramo prensado -->
+    <g stroke="#8E7062" stroke-width="1.5" fill="none" stroke-linecap="round">
+      <path d="M74 156 C72 118 64 84 48 52"/>
+      <path d="M84 156 C90 116 104 82 124 54"/>
+      <path d="M79 156 C80 110 80 70 82 40"/>
+    </g>
+    <g fill="#E7C8CA" stroke="#C89CA1" stroke-width="1">
+      <ellipse cx="46" cy="50" rx="9" ry="5" transform="rotate(-38 46 50)"/>
+      <ellipse cx="36" cy="60" rx="8" ry="4.5" transform="rotate(28 36 60)"/>
+      <ellipse cx="126" cy="52" rx="9" ry="5" transform="rotate(35 126 52)"/>
+      <ellipse cx="136" cy="64" rx="8" ry="4.5" transform="rotate(-25 136 64)"/>
+      <ellipse cx="82" cy="38" rx="10" ry="5.5" transform="rotate(-12 82 38)"/>
+      <path d="M62 112 C50 106 48 96 54 90 C62 94 66 104 62 112Z"/>
+      <path d="M96 104 C108 98 112 88 106 82 C98 86 94 96 96 104Z"/>
+    </g>
+    <g fill="#A2474E" opacity="0.72">
+      <circle cx="46" cy="50" r="3"/>
+      <circle cx="126" cy="52" r="3"/>
+      <circle cx="82" cy="38" r="3.4"/>
+    </g>
+    <text x="92" y="194" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#8A6E62">flores de acá</text>
+    <!-- Clip metálico -->
+    <path d="M136 -6 V22 C136 28 148 28 148 22 V-6" fill="none" stroke="#B9A193" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ramita botánica superior izquierda -->
+  <g transform="translate(352 118) rotate(18)" stroke="#9C7C6E" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <path d="M0 56 C4 26 14 4 28 -22"/>
+    <path d="M8 34 C-6 30 -12 20 -10 12 C0 14 8 22 8 34Z" fill="#E7C8CA" stroke="#C89CA1"/>
+    <path d="M14 18 C28 16 36 6 34 -4 C24 -2 16 6 14 18Z" fill="#E7C8CA" stroke="#C89CA1"/>
+    <path d="M22 -2 C10 -8 8 -18 12 -26 C20 -22 24 -12 22 -2Z" fill="#F0DADC" stroke="#C89CA1"/>
+    <circle cx="28" cy="-24" r="4.5" fill="#A2474E" stroke="none" opacity="0.75"/>
+  </g>
+
+  <!-- Estrellitas de papel y pétalos sueltos -->
+  <g fill="#A2474E" fill-opacity="0.62">
+    <path d="M454 118 L456.5 126 L464.5 128.5 L456.5 131 L454 139 L451.5 131 L443.5 128.5 L451.5 126Z"/>
+    <path d="M354 376 L356 382 L362 384 L356 386 L354 392 L352 386 L346 384 L352 382Z"/>
+    <path d="M856 434 L858 440 L864 442 L858 444 L856 450 L854 444 L848 442 L854 440Z"/>
+    <path d="M430 202 L431.5 207 L436.5 208.5 L431.5 210 L430 215 L428.5 210 L423.5 208.5 L428.5 207Z"/>
+  </g>
+  <g fill="#E7C8CA">
+    <ellipse cx="444" cy="284" rx="7" ry="4" transform="rotate(-25 444 284)"/>
+    <ellipse cx="470" cy="432" rx="5" ry="3" transform="rotate(35 470 432)"/>
+    <ellipse cx="842" cy="344" rx="6" ry="3.5" transform="rotate(-18 842 344)"/>
+    <ellipse cx="336" cy="192" rx="5" ry="3" transform="rotate(42 336 192)"/>
+  </g>
+
+  <!-- Firma discreta -->
+  <text x="846" y="546" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="17" fill="#8A6E62">siempre vos, mi niña</text>
+</svg>

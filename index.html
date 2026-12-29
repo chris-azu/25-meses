@@ -2,737 +2,366 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>❤️ ¡FELIIZ CUMPLE MI AMOOOOR! 🌷</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: linear-gradient(-45deg, #fce4ec, #f3e5f5, #fff0f5, #fce8f0, #f5e6f0);
-      background-size: 400% 400%;
-      animation: gradientBG 12s ease infinite;
-      font-family: 'Quicksand', sans-serif;
-      overflow-x: hidden;
-      padding: 30px 20px;
-      position: relative;
-    }
-
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      25% { background-position: 100% 0%; }
-      50% { background-position: 100% 100%; }
-      75% { background-position: 0% 100%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background:
-        radial-gradient(circle at 20% 50%, rgba(248, 200, 220, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(212, 181, 230, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 50% 80%, rgba(255, 245, 240, 0.2) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    #floating-elements {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .float-item {
-      position: absolute;
-      bottom: -60px;
-      animation: floatUp var(--duration) ease-in-out infinite;
-      opacity: var(--opacity);
-      font-size: var(--size);
-      left: var(--left);
-      animation-delay: var(--delay);
-      will-change: transform;
-      filter: blur(0.3px);
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(1);
-      }
-      25% {
-        transform: translateY(-25vh) rotate(4deg) scale(1.05);
-      }
-      50% {
-        transform: translateY(-50vh) rotate(-3deg) scale(0.95);
-      }
-      75% {
-        transform: translateY(-75vh) rotate(2deg) scale(1.02);
-      }
-      100% {
-        transform: translateY(-105vh) rotate(-2deg) scale(1);
-      }
-    }
-
-    #sparkles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .sparkle {
-      position: absolute;
-      width: var(--dot-size);
-      height: var(--dot-size);
-      background: white;
-      border-radius: 50%;
-      animation: sparkleAnim var(--duration) ease-in-out infinite;
-      left: var(--left);
-      top: var(--top);
-      animation-delay: var(--delay);
-      box-shadow: 0 0 var(--glow) var(--glow) rgba(255, 255, 255, 0.5);
-    }
-
-    @keyframes sparkleAnim {
-      0%, 100% { opacity: 0; transform: scale(0); }
-      50% { opacity: var(--max-opacity); transform: scale(1); }
-    }
-
-    #card-container {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 600px;
-      min-height: 100vh;
-      padding: 40px 0 80px;
-    }
-
-    .envelope-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      z-index: 3;
-    }
-
-    #envelope-wrapper {
-      width: 340px;
-      height: 260px;
-      cursor: pointer;
-      perspective: 1200px;
-      position: relative;
-    }
-
-    #envelope {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 2;
-    }
-
-    #envelope:hover:not(.open) {
-      transform: scale(1.04) translateY(-6px);
-    }
-
-    #envelope:active:not(.open) {
-      transform: scale(0.98);
-    }
-
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
-      background: linear-gradient(160deg, #f5e3c8, #eddcc0 50%, #e8d5b5);
-      clip-path: polygon(0 0, 50% 72%, 100% 0);
-      transform-origin: top center;
-      transition: transform 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55), z-index 0s;
-      z-index: 3;
-      backface-visibility: hidden;
-      border-radius: 12px 12px 0 0;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
-    }
-
-    .envelope-flap::after {
-      content: '';
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 50px;
-      height: 8px;
-      background: rgba(200, 160, 180, 0.15);
-      border-radius: 50%;
-      filter: blur(3px);
-    }
-
-    .envelope-body {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 88%;
-      background: linear-gradient(135deg, #f7e8d0, #f0dfc0 40%, #eddcc0);
-      border-radius: 0 0 14px 14px;
-      box-shadow:
-        0 12px 40px rgba(160, 120, 140, 0.15),
-        inset 0 2px 4px rgba(255, 255, 255, 0.6),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.03);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #e8d5b7;
-      border-top: none;
-    }
-
-    .envelope-body::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, rgba(200, 160, 180, 0.2), transparent);
-      border-radius: 50%;
-    }
-
-    .envelope-heart {
-      font-size: 46px;
-      color: #e8a0bf;
-      animation: heartbeat 1.8s ease-in-out infinite;
-      text-shadow: 0 0 20px rgba(232, 160, 191, 0.3);
-      transition: transform 0.3s;
-    }
-
-    #envelope:hover:not(.open) .envelope-heart {
-      animation-duration: 1.2s;
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      20% { transform: scale(1.12); }
-      30% { transform: scale(0.95); }
-      40% { transform: scale(1.06); }
-      50% { transform: scale(0.98); }
-    }
-
-    .envelope-seal {
-      position: absolute;
-      top: 42%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 36px;
-      height: 36px;
-      background: radial-gradient(circle at 35% 35%, #e8c0d0, #d4a0b8);
-      border-radius: 50%;
-      z-index: 4;
-      box-shadow: 0 2px 8px rgba(200, 140, 160, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      color: white;
-      font-family: 'Great Vibes', cursive;
-      transition: opacity 0.4s;
-    }
-
-    #envelope.open .envelope-seal {
-      opacity: 0;
-    }
-
-    #envelope.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 0;
-    }
-
-    .hint-text {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 300;
-      color: #a0708a;
-      font-size: 16px;
-      letter-spacing: 1.5px;
-      margin-top: 22px;
-      animation: pulseText 2.4s ease-in-out infinite;
-      text-shadow: 0 2px 12px rgba(160, 112, 138, 0.08);
-      transition: opacity 0.6s ease;
-    }
-
-    @keyframes pulseText {
-      0%, 100% { opacity: 0.65; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-2px); }
-    }
-
-    #letter-section {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      position: relative;
-      z-index: 1;
-      margin-top: -20px;
-    }
-
-    #letter {
-      width: 100%;
-      max-width: 530px;
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transform: translateY(-40px);
-      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #letter.visible {
-      opacity: 1;
-      max-height: 1500px;
-      transform: translateY(0);
-    }
-
-    .letter-inner {
-      background: linear-gradient(160deg, #ffffff, #fffcf7);
-      border-radius: 18px;
-      padding: 45px 35px;
-      box-shadow:
-        0 20px 60px rgba(160, 120, 140, 0.12),
-        0 0 0 1px rgba(212, 181, 230, 0.15);
-      border: 1px solid #f0e6d3;
-      position: relative;
-    }
-
-    .letter-inner::before {
-      content: '✿';
-      position: absolute;
-      top: 14px;
-      left: 18px;
-      font-size: 18px;
-      color: #d4b5e6;
-      opacity: 0.25;
-    }
-
-    .letter-inner::after {
-      content: '✿';
-      position: absolute;
-      bottom: 14px;
-      right: 18px;
-      font-size: 18px;
-      color: #d4b5e6;
-      opacity: 0.25;
-    }
-
-    .teddy-gif {
-      display: block;
-      width: 100%;
-      max-width: 260px;
-      margin: 0 auto 28px;
-      border-radius: 14px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
-      transition: transform 0.5s ease;
-    }
-
-    .teddy-gif:hover {
-      transform: scale(1.02);
-    }
-
-    .letter-content h2 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 30px;
-      color: #d4a0b8;
-      text-align: center;
-      margin-bottom: 22px;
-      font-weight: 400;
-      line-height: 1.3;
-    }
-
-    .letter-content p {
-      font-family: 'Quicksand', sans-serif;
-      font-size: 15px;
-      line-height: 1.9;
-      color: #5a4a5a;
-      margin-bottom: 15px;
-      text-align: justify;
-    }
-
-    .letter-content p:last-of-type {
-      margin-bottom: 0;
-    }
-
-    .signature {
-      font-family: 'Great Vibes', cursive !important;
-      font-size: 24px !important;
-      color: #c890a8 !important;
-      text-align: right !important;
-      margin-top: 22px !important;
-      margin-bottom: 5px !important;
-      font-weight: 400 !important;
-      line-height: 1.4 !important;
-    }
-
-    .letter-final {
-      font-family: 'Great Vibes', cursive;
-      font-size: 34px;
-      color: #c890a8;
-      text-align: center;
-      margin-top: 12px;
-      font-weight: 400;
-    }
-
-    .letter-divider {
-      width: 60px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #d4b5e6, transparent);
-      margin: 18px auto;
-    }
-
-    #music-toggle {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 4px 24px rgba(160, 120, 140, 0.15);
-      font-size: 24px;
-      cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      outline: none;
-    }
-
-    #music-toggle:hover {
-      transform: scale(1.12);
-      box-shadow: 0 6px 30px rgba(160, 120, 140, 0.2);
-      background: rgba(255, 255, 255, 0.95);
-    }
-
-    #music-toggle:active {
-      transform: scale(0.92);
-    }
-
-    #music-toggle.playing {
-      box-shadow: 0 0 0 4px rgba(212, 181, 230, 0.15), 0 4px 24px rgba(160, 120, 140, 0.15);
-    }
-
-    #music-toggle .ripple {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 2px solid rgba(212, 181, 230, 0.3);
-      animation: ripple 2s ease-out infinite;
-    }
-
-    @keyframes ripple {
-      0% { transform: scale(1); opacity: 1; }
-      100% { transform: scale(1.4); opacity: 0; }
-    }
-
-    #music-player {
-      position: absolute;
-      width: 0;
-      height: 0;
-      overflow: hidden;
-    }
-
-    .toast {
-      position: fixed;
-      top: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: rgba(60, 40, 60, 0.85);
-      backdrop-filter: blur(10px);
-      color: white;
-      padding: 14px 28px;
-      border-radius: 14px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      z-index: 300;
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 768px) {
-      body { padding: 20px 16px; }
-      #envelope-wrapper { width: 290px; height: 220px; }
-      .envelope-heart { font-size: 38px; }
-      .letter-inner { padding: 35px 24px; }
-      .letter-content h2 { font-size: 26px; }
-      .letter-content p { font-size: 14px; }
-      .hint-text { font-size: 14px; margin-top: 18px; }
-      .signature { font-size: 22px !important; }
-      .letter-final { font-size: 30px; }
-      #music-toggle { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 22px; }
-    }
-
-    @media (max-width: 480px) {
-      body { padding: 16px 12px; }
-      #envelope-wrapper { width: 250px; height: 190px; }
-      .envelope-heart { font-size: 32px; }
-      .envelope-seal { width: 30px; height: 30px; font-size: 12px; }
-      .letter-inner { padding: 28px 18px; border-radius: 14px; }
-      .letter-content h2 { font-size: 22px; }
-      .letter-content p { font-size: 13px; line-height: 1.8; }
-      .signature { font-size: 20px !important; }
-      .letter-final { font-size: 26px; }
-      .teddy-gif { max-width: 200px; margin-bottom: 22px; }
-      #music-toggle { bottom: 14px; right: 14px; width: 44px; height: 44px; font-size: 20px; }
-      .hint-text { font-size: 12px; margin-top: 16px; white-space: normal; text-align: center; max-width: 220px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7f0">
+  <meta name="description" content="25 meses, un poquito de nosotros. Una carta que se descubre poquito a poquito.">
+  <title>25 meses · un poquito de nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
-  <div id="floating-elements"></div>
-  <div id="sparkles"></div>
-
-  <div id="card-container">
-    <div class="envelope-section">
-      <div id="envelope-wrapper">
-        <div id="envelope" onclick="openLetter()">
-          <div class="envelope-flap"></div>
-          <div class="envelope-seal">♡</div>
-          <div class="envelope-body">
-            <span class="envelope-heart">♥</span>
-          </div>
-        </div>
-      </div>
-      <p class="hint-text">💌 Toca el sobre para abrir tu sorpresa 💌</p>
-    </div>
-
-    <div id="letter-section">
-      <div id="letter">
-        <div class="letter-inner">
-          <img class="teddy-gif" src="https://media.giphy.com/media/gw0475xXFuAe1Qqfdn/giphy.gif" alt="Ositos de amor abrazándose" loading="lazy">
-          <div class="letter-content">
-            <h2>🌷 holiiiiiis mi amoorrrrrrr 🌷</h2>
-            <p>Para que veas que siempre te voy a querer conquistar con detallitos❤️, sonrisas y momentos que te hagan muy feliz mi cachetonaaaaa, te amooooo muchooo mi amor mi vida mi negritaa, mi morochitaa ❤️.</p>
-            <p>muchassss felicidades mi amor 🎉,  que Dios te bendiga y te de muchos mas años de vida ❤️. que siempre se cumpla todo lo que desees ❤️.</p>
-            <p>espero que te la pases super bien amor y que siempre estés feliz ❤️.</p>
-            <p>Gracias por ser una persona , mejor amiga , consejera, novia del mundooo sabes que siempre te voy a amar y esperar ❤️, apesar de las discusiones que tengamos siempre te amare pase lo que pase ❤️. </p>
-            <p>espero que algun dia estemos juntos y que siempre estemos bieeen enamorados, mi maribelita bella ❤️.</p>
-            <p>te amo❤️ , te amo hoy ❤️ , te amo mañana ❤️, te amo siempreeeeeee❤️ .</p>
-            <div class="letter-divider"></div>
-            <p class="signature">Te ama mucho tu Necio fav 💖</p>
-            <p class="letter-final">¡Feliz cumpleaños mi amor! ❤️❤️</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<body class="is-framed">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <i></i><i></i><i></i><i></i>
   </div>
+  <div class="page-frame" aria-hidden="true">
+    <span class="frame-top">UN POQUITO DE NOSOTROS</span>
+    <svg class="frame-sprig tl" viewBox="0 0 64 64" fill="none">
+      <path d="M4 60 C10 36 22 18 42 6" stroke="#C8AFA3" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M16 38 C6 34 4 24 8 18 C16 22 20 30 16 38Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+      <path d="M27 22 C38 20 44 12 42 5 C34 7 28 14 27 22Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+      <circle cx="43" cy="6" r="3" fill="#A2474E" fill-opacity=".55"/>
+    </svg>
+    <svg class="frame-sprig br" viewBox="0 0 64 64" fill="none">
+      <path d="M60 4 C54 28 42 46 22 58" stroke="#C8AFA3" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M48 26 C58 30 60 40 56 46 C48 42 44 34 48 26Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+      <path d="M37 42 C26 44 20 52 22 59 C30 57 36 50 37 42Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+      <circle cx="21" cy="58" r="3" fill="#A2474E" fill-opacity=".55"/>
+    </svg>
+    <span class="frame-bottom">28 · 11 · 2024 &nbsp;—&nbsp; 28 · 12 · 2026</span>
+  </div>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
 
-  <button id="music-toggle" onclick="toggleMusic()">🎵</button>
-  <div class="toast" id="toast"></div>
+  <main class="story" id="story">
 
-  <div id="music-player"></div>
+    <!-- 0 · INTRODUCCIÓN -->
+    <section class="stage is-active intro" data-stage="intro" aria-label="Introducción">
+      <div class="stage-inner">
+        <div class="envelope-scene" aria-hidden="true">
+          <svg class="intro-mark" viewBox="0 0 150 124" fill="none">
+            <!-- sombra -->
+            <ellipse cx="76" cy="116" rx="60" ry="6" fill="#6D5952" opacity=".09"/>
+            <!-- hoja doblada asomando -->
+            <g transform="rotate(-6 75 44)">
+              <rect x="34" y="10" width="82" height="68" rx="2" fill="#FFFDF9" stroke="#DECBC0" stroke-width="1.2"/>
+              <path d="M46 26 H92 M46 36 H102 M46 46 H84" stroke="#E5D5CB" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M96 60 C98 55 106 55 108 60 C108 64 102 68 102 68 C102 68 96 64 96 60Z" fill="#A2474E" opacity=".72"/>
+            </g>
+            <!-- sobre -->
+            <rect x="10" y="38" width="130" height="74" rx="4" fill="#FFFDF9" stroke="#C8AFA3" stroke-width="1.5"/>
+            <path d="M10 42 L75 82 L140 42" stroke="#C8AFA3" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 112 L60 74 M140 112 L90 74" stroke="#DECBC0" stroke-width="1.2"/>
+            <path d="M10 42 L52 74 L10 74 Z" fill="#FBF3EC" stroke="#DECBC0" stroke-width="1"/>
+            <path d="M140 42 L98 74 L140 74 Z" fill="#FBF3EC" stroke="#DECBC0" stroke-width="1"/>
+            <!-- sello de lacre -->
+            <circle cx="75" cy="82" r="12" fill="#A2474E" opacity=".92"/>
+            <circle cx="75" cy="82" r="9" fill="none" stroke="#FFFDF9" stroke-opacity=".55" stroke-width=".9"/>
+            <path d="M75 77 C72.5 74.5 68 76.5 70 80 C72 83 75 85.5 75 85.5 C75 85.5 78 83 80 80 C82 76.5 77.5 74.5 75 77Z" fill="#FFFDF9" opacity=".88"/>
+            <!-- sello postal -->
+            <g transform="translate(111 48) rotate(8)">
+              <rect x="0" y="0" width="22" height="26" rx="1" fill="#F8EBEC" stroke="#D9B8BC" stroke-width="1"/>
+              <circle cx="11" cy="11" r="5" fill="none" stroke="#A2474E" stroke-opacity=".6" stroke-width=".9"/>
+              <path d="M6 21 H16" stroke="#A2474E" stroke-opacity=".5" stroke-width="1"/>
+            </g>
+            <!-- ramita -->
+            <path d="M18 28 C24 18 34 12 44 10" stroke="#A2474E" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="45" cy="10" r="2.6" fill="#A2474E" opacity=".6"/>
+          </svg>
+          <span class="tape tape-intro" aria-hidden="true"></span>
+        </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+        <p class="card-meta intro-meta">Una carta para vos</p>
+        <h1 class="serif hero-title">Holaaaa, mi niña…</h1>
+        <p class="intro-line">Para que veas que todavía puedo mandarte cartas a pensar de la distanciaa</p>
 
-  <script>
-    var isOpen = false;
-    var isPlaying = false;
-    var musicStarted = false;
-    var toastTimeout;
+        <svg class="intro-divider" viewBox="0 0 120 14" fill="none" aria-hidden="true">
+          <path d="M2 7 H46 M74 7 H118 M60 1 C55 4.5 55 9.5 60 13 C65 9.5 65 4.5 60 1Z" stroke="#B96B70" stroke-width="1" stroke-linecap="round"/>
+        </svg>
 
-    function createFloatingElements() {
-      var container = document.getElementById('floating-elements');
-      var emojis = ['♥', '✿', '✉', '🌸', '✨', '💖', '🌷', '♡'];
-      var count = 28;
+        <div class="stage-actions">
+          <button class="btn btn-primary" type="button" data-next="1">Abrir mi sorpresita</button>
+        </div>
+      </div>
+    </section>
 
-      for (var i = 0; i < count; i++) {
-        var el = document.createElement('div');
-        el.className = 'float-item';
-        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        el.style.setProperty('--left', (Math.random() * 96 + 2) + '%');
-        el.style.setProperty('--size', (18 + Math.random() * 32) + 'px');
-        el.style.setProperty('--duration', (14 + Math.random() * 20) + 's');
-        el.style.setProperty('--delay', (Math.random() * 18) + 's');
-        el.style.setProperty('--opacity', (0.12 + Math.random() * 0.28));
-        container.appendChild(el);
-      }
-    }
+    <!-- 1 · PRIMER FRAGMENTO -->
+    <section class="stage" data-stage="fragmento-1" aria-label="25 meses" aria-hidden="true">
+      <div class="stage-inner">
+        <article class="journal-card">
+          <span class="tape tape-card" aria-hidden="true"></span>
+          <span class="card-stamp" aria-hidden="true"><b>25</b><small>MESES</small></span>
+          <div class="card-head">
+            <p class="card-meta">Hoja 01 · el tiempo</p>
+            <svg class="card-sprig" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M6 38 C12 24 22 14 36 6" stroke="#C8AFA3" stroke-width="1.1"/>
+              <path d="M16 25 C8 23 6 16 9 12 C15 14 18 20 16 25Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width=".9"/>
+              <path d="M25 15 C33 14 37 8 35 3 C29 5 25 10 25 15Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width=".9"/>
+            </svg>
+          </div>
+          <h2 class="serif stage-title" data-reveal>25 mesesotesss…</h2>
+          <p class="reveal-text" data-reveal>Y pensar que ya llevamos todo este tiempo compartiendo tantas cositas, momentos, risas y hasta días no tan bonitos pero a pesar de todo , Quiero que sepas que me hace muy feliz tenerte en mi vida y que, incluso en los días más complicados, seguís siendo alguien demasiado especial para mí</p>
+          <svg class="flourish" viewBox="0 0 64 12" fill="none" aria-hidden="true">
+            <path d="M2 6 H24 M40 6 H62 M32 1 C28 4 28 8 32 11 C36 8 36 4 32 1Z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </article>
+        <div class="stage-actions">
+          <button class="btn btn-quiet" type="button" data-next="2">Un poquito más</button>
+        </div>
+      </div>
+    </section>
 
-    function createSparkles() {
-      var container = document.getElementById('sparkles');
-      var count = 45;
+    <!-- 2 · SEGUNDO FRAGMENTO -->
+    <section class="stage" data-stage="fragmento-2" aria-label="Nuestras cositas" aria-hidden="true">
+      <div class="stage-inner">
+        <div class="burgers-scene" aria-hidden="true">
+          <span class="tape tape-burgers"></span>
+          <div class="burgers">
+            <svg class="burger-a" viewBox="0 0 130 104" fill="none">
+              <!-- papel encerado -->
+              <path d="M6 94 Q65 84 124 94 L116 100 Q65 92 14 100 Z" fill="#F2E3D6" stroke="#D8C0B0" stroke-width="1"/>
+              <!-- sombra -->
+              <ellipse cx="65" cy="90" rx="48" ry="5" fill="#6D5952" opacity=".1"/>
+              <!-- palito con banderita -->
+              <path d="M78 14 L84 -2" stroke="#9C7C6E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M84 -2 L108 4 L84 12 Z" fill="#A2474E"/>
+              <text x="87" y="7" font-family="Georgia, serif" font-size="6" fill="#FFFDF9">25</text>
+              <!-- pan superior -->
+              <path d="M16 46 C16 23 37 12 65 12 C93 12 114 23 114 46 Z" fill="#E9CFAF" stroke="#C8A282" stroke-width="1.5"/>
+              <path d="M20 46 C20 26 40 16 65 16 C90 16 110 26 110 46" stroke="#F6E4CE" stroke-width="1" opacity=".8"/>
+              <g fill="#FFFDF9">
+                <ellipse cx="44" cy="28" rx="2.6" ry="1.5" transform="rotate(-18 44 28)"/>
+                <ellipse cx="65" cy="22" rx="2.6" ry="1.5" transform="rotate(8 65 22)"/>
+                <ellipse cx="86" cy="28" rx="2.6" ry="1.5" transform="rotate(22 86 28)"/>
+                <ellipse cx="54" cy="37" rx="2.3" ry="1.3" transform="rotate(-6 54 37)"/>
+                <ellipse cx="77" cy="36" rx="2.3" ry="1.3" transform="rotate(14 77 36)"/>
+              </g>
+              <!-- lechuga -->
+              <path d="M12 47 Q23 40 34 47 T56 47 T78 47 T100 47 T118 47" stroke="#9FA789" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- tomate -->
+              <path d="M18 51 H112" stroke="#B96B70" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- queso con gota -->
+              <path d="M18 54 H112 L100 64 L86 56 L70 66 L56 56 L40 65 L28 56 Z" fill="#F2D79B" stroke="#D8BA7E" stroke-width="1"/>
+              <!-- carne -->
+              <rect x="18" y="60" width="94" height="14" rx="7" fill="#8A6356" stroke="#6D4B41" stroke-width="1.3"/>
+              <path d="M30 66 H52 M72 68 H98" stroke="#A67D6D" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+              <!-- pan inferior -->
+              <path d="M18 74 H112 V80 C112 89 96 93 65 93 C34 93 18 89 18 80 Z" fill="#E3C29D" stroke="#C8A282" stroke-width="1.5"/>
+            </svg>
 
-      for (var i = 0; i < count; i++) {
-        var el = document.createElement('div');
-        el.className = 'sparkle';
-        var dotSize = 2 + Math.random() * 4;
-        el.style.setProperty('--left', Math.random() * 100 + '%');
-        el.style.setProperty('--top', Math.random() * 100 + '%');
-        el.style.setProperty('--dot-size', dotSize + 'px');
-        el.style.setProperty('--glow', (dotSize * 2) + 'px');
-        el.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
-        el.style.setProperty('--delay', (Math.random() * 6) + 's');
-        el.style.setProperty('--max-opacity', (0.3 + Math.random() * 0.7));
-        container.appendChild(el);
-      }
-    }
+            <svg class="burger-spark" viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <path d="M12 2 L13.6 9.2 L21 12 L13.6 14.8 L12 22 L10.4 14.8 L3 12 L10.4 9.2 Z" fill="currentColor"/>
+            </svg>
 
-    function openLetter() {
-      if (isOpen) return;
-      isOpen = true;
+            <svg class="burger-b" viewBox="0 0 130 104" fill="none">
+              <path d="M6 94 Q65 84 124 94 L116 100 Q65 92 14 100 Z" fill="#F2E3D6" stroke="#D8C0B0" stroke-width="1"/>
+              <ellipse cx="65" cy="90" rx="46" ry="5" fill="#6D5952" opacity=".1"/>
+              <!-- vapor -->
+              <g class="burger-steam" stroke="#B9A193" stroke-width="1.5" stroke-linecap="round" opacity=".55">
+                <path d="M48 16 C42 7 54 4 48 -4"/>
+                <path d="M72 14 C66 5 78 2 72 -6"/>
+              </g>
+              <path d="M16 46 C16 23 37 12 65 12 C93 12 114 23 114 46 Z" fill="#E9CFAF" stroke="#C8A282" stroke-width="1.5"/>
+              <path d="M20 46 C20 26 40 16 65 16 C90 16 110 26 110 46" stroke="#F6E4CE" stroke-width="1" opacity=".8"/>
+              <g fill="#FFFDF9">
+                <ellipse cx="50" cy="26" rx="2.6" ry="1.5" transform="rotate(-12 50 26)"/>
+                <ellipse cx="70" cy="24" rx="2.6" ry="1.5" transform="rotate(10 70 24)"/>
+                <ellipse cx="89" cy="31" rx="2.6" ry="1.5" transform="rotate(24 89 31)"/>
+                <ellipse cx="60" cy="36" rx="2.3" ry="1.3"/>
+              </g>
+              <path d="M12 47 Q23 40 34 47 T56 47 T78 47 T100 47 T118 47" stroke="#9FA789" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M18 51 H112" stroke="#B96B70" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M18 54 H112 L96 65 L82 56 L66 66 L50 56 L34 64 L26 56 Z" fill="#F2D79B" stroke="#D8BA7E" stroke-width="1"/>
+              <rect x="18" y="60" width="94" height="14" rx="7" fill="#8A6356" stroke="#6D4B41" stroke-width="1.3"/>
+              <path d="M34 66 H58 M76 68 H96" stroke="#A67D6D" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+              <path d="M18 74 H112 V80 C112 89 96 93 65 93 C34 93 18 89 18 80 Z" fill="#E3C29D" stroke="#C8A282" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <svg class="burger-crumbs" viewBox="0 0 260 110" fill="none" aria-hidden="true">
+            <g fill="#C8A282" opacity=".6">
+              <circle cx="26" cy="100" r="1.8"/><circle cx="34" cy="104" r="1.2"/><circle cx="226" cy="102" r="1.5"/>
+            </g>
+          </svg>
+        </div>
 
-      document.getElementById('envelope').classList.add('open');
+        <article class="journal-card">
+          <span class="tape tape-card" aria-hidden="true"></span>
+          <span class="card-stamp" aria-hidden="true"><b>25</b><small>MESES</small></span>
+          <div class="card-head">
+            <p class="card-meta">Hoja 02 · nuestras cositas</p>
+            <svg class="card-sprig" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M6 38 C12 24 22 14 36 6" stroke="#C8AFA3" stroke-width="1.1"/>
+              <path d="M16 25 C8 23 6 16 9 12 C15 14 18 20 16 25Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width=".9"/>
+              <path d="M25 15 C33 14 37 8 35 3 C29 5 25 10 25 15Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width=".9"/>
+            </svg>
+          </div>
+          <h2 class="serif stage-title" data-reveal>Aunque tampoco todo es color de rosa</h2>
+          <p class="reveal-text" data-reveal>Porque vos también tenés tus cosas, tus enojitos, tus ocurrencias y esa manera tan tuya de hacerme ver que sos única de mil millones de manera . Pero qué querés que te diga, hasta esas cositas forman parte de lo mucho que me gusta de vos. Y sí, todavía quiero vivir con vos por mucho tiempo si Dios nos permite estar juntos con ese amor que nos regala </p>
+          <svg class="flourish" viewBox="0 0 64 12" fill="none" aria-hidden="true">
+            <path d="M2 6 H24 M40 6 H62 M32 1 C28 4 28 8 32 11 C36 8 36 4 32 1Z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </article>
+        <div class="stage-actions">
+          <button class="btn btn-quiet" type="button" data-next="3">Seguir</button>
+        </div>
+      </div>
+    </section>
 
-      var hint = document.querySelector('.hint-text');
-      hint.style.opacity = '0';
-      setTimeout(function () { hint.style.display = 'none'; }, 600);
+    <!-- 3 · TRANSICIÓN A LA CAJITA -->
+    <section class="stage" data-stage="transicion" aria-label="La cajita de recuerdos" aria-hidden="true">
+      <div class="stage-inner">
+        <svg class="box-illustration" viewBox="0 0 280 224" fill="none" aria-hidden="true">
+          <!-- sombra -->
+          <ellipse cx="140" cy="204" rx="104" ry="10" fill="#6D5952" opacity=".09"/>
+          <!-- fotografía asomando -->
+          <g transform="rotate(-11 112 100)">
+            <rect x="64" y="48" width="96" height="86" rx="3" fill="#FFFDF9" stroke="#DECBC0" stroke-width="1.2"/>
+            <rect x="71" y="55" width="82" height="60" fill="#F4E4DE"/>
+            <path d="M82 108 C92 88 100 96 110 76 C118 92 128 84 142 104" stroke="#C89CA1" stroke-width="1.4" fill="none"/>
+            <circle cx="110" cy="76" r="4" fill="#A2474E" opacity=".7"/>
+            <path d="M80 126 H122" stroke="#E5D5CB" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+          <!-- ticket asomando -->
+          <g transform="rotate(14 198 104)">
+            <rect x="164" y="74" width="68" height="34" rx="2" fill="#FFFDF9" stroke="#DECBC0" stroke-width="1"/>
+            <path d="M172 86 H214 M172 95 H204" stroke="#D8C3B6" stroke-width="1.1"/>
+          </g>
+          <!-- carta doblada -->
+          <g transform="rotate(6 140 88)">
+            <path d="M104 58 L140 78 L176 58 V106 H104 Z" fill="#FBF3EC" stroke="#D8C3B6" stroke-width="1.1"/>
+            <path d="M104 58 L140 78 L176 58" stroke="#D8C3B6" stroke-width="1"/>
+            <circle cx="140" cy="84" r="5" fill="#A2474E" opacity=".8"/>
+          </g>
+          <!-- cuerpo de la caja -->
+          <path d="M34 128 L140 158 L246 128 L246 186 L140 216 L34 186 Z" fill="#F3E7DA" stroke="#C8AFA3" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M34 128 L140 158 L246 128" stroke="#C8AFA3" stroke-width="1.5"/>
+          <path d="M140 158 V216" stroke="#D8C3B6" stroke-width="1.2"/>
+          <path d="M34 156 L140 186 L246 156" stroke="#E2CFC3" stroke-width="1"/>
+          <!-- cinta vertical -->
+          <path d="M124 152 L156 162 V220 L124 210 Z" fill="#A2474E" opacity=".78"/>
+          <!-- tapa animada -->
+          <g class="tapa">
+            <path d="M24 108 L140 140 L256 108 L246 130 L140 162 L34 130 Z" fill="#FFFDF9" stroke="#C8AFA3" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M124 136 L156 146 L152 158 L120 148 Z" fill="#A2474E" opacity=".9"/>
+            <path d="M140 138 C135 131 125 134 128 141 C131 146 140 151 140 151 C140 151 149 146 152 141 C155 134 145 131 140 138Z" fill="#A2474E"/>
+          </g>
+          <!-- detallitos flotantes -->
+          <path d="M48 46 L50 53 L57 55 L50 57 L48 64 L46 57 L39 55 L46 53 Z" fill="#A2474E" opacity=".5"/>
+          <path d="M234 62 L236 67 L241 69 L236 71 L234 76 L232 71 L227 69 L232 67 Z" fill="#C89CA1"/>
+        </svg>
 
-      setTimeout(function () {
-        document.getElementById('letter').classList.add('visible');
-      }, 500);
+        <p class="serif stage-title transition-title" data-reveal>Pero todavía hay algo que quiero enseñarte…</p>
+        <p class="reveal-text" data-reveal>Y esta vez no te voy a decir qué es. Vas a tener que descubrirlo vos, princesita</p>
 
-      fireConfetti();
-      startMusic();
+        <div class="stage-actions">
+          <button class="btn btn-primary" type="button" data-next="4">Descubrir sorpresa</button>
+        </div>
+      </div>
+    </section>
 
-      showToast('💖 ¡Sorpresa! 💖');
-    }
+    <!-- 4 · ROMPECABEZAS -->
+    <section class="stage" data-stage="puzzle" aria-label="Rompecabezas de seis piezas" aria-hidden="true">
+      <div class="stage-inner puzzle-wrap">
+        <p class="eyebrow">Guardado en la cajita</p>
+        <h2 class="serif stage-title">Armalo poquito a poquito</h2>
+        <p class="soft-note">Arrastrá las seis piezas hasta su lugar… o tocá una y después tocá el hueco.</p>
 
-    function fireConfetti() {
-      if (typeof confetti === 'undefined') return;
+        <div class="puzzle-stage" id="puzzle-stage">
+          <div class="puzzle-board" id="puzzle-board">
+            <div class="puzzle-grid" id="puzzle-grid" role="group" aria-label="Posiciones del rompecabezas"></div>
+          </div>
+          <div class="puzzle-tray" aria-hidden="true"></div>
+          <div class="puzzle-pieces" id="puzzle-pieces"></div>
+          <div class="hint-overlay" id="hint-overlay" aria-hidden="true"></div>
+        </div>
 
-      var colors = ['#f8c8dc', '#d4b5e6', '#ffffff', '#f5e6cc', '#e8a0bf', '#c890a8'];
+        <div class="puzzle-actions">
+          <button class="btn btn-ghost" id="hint-btn" type="button">Ver pista</button>
+          <button class="btn btn-ghost" id="shuffle-btn" type="button">Mezclar</button>
+        </div>
+        <p class="puzzle-progress" id="puzzle-progress" aria-live="polite">0 de 6 piezas</p>
 
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { x: 0.3, y: 0.55 },
-        colors: colors,
-        startVelocity: 30
-      });
+        <div class="puzzle-done" id="puzzle-done">
+          <p>Ahí está…</p>
+          <button class="btn btn-primary" id="puzzle-continue" type="button" data-next="5">Ver la sorpresa</button>
+        </div>
+      </div>
+    </section>
 
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { x: 0.7, y: 0.55 },
-        colors: colors,
-        startVelocity: 30
-      });
+    <!-- 5 · REVELACIÓN ESPECIAL -->
+    <section class="stage reveal-stage" data-stage="revelacion" aria-label="Revelación especial" aria-hidden="true">
+      <div class="reveal-frame" aria-hidden="true">
+        <svg class="reveal-sprig left" viewBox="0 0 80 160" fill="none">
+          <path d="M8 152 C18 110 36 66 62 18" stroke="#C8AFA3" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M24 112 C8 106 4 92 10 82 C22 88 28 100 24 112Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+          <path d="M38 74 C56 70 64 56 60 44 C46 48 38 60 38 74Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+          <path d="M50 44 C38 38 36 26 42 18 C52 24 55 34 50 44Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+          <circle cx="62" cy="18" r="4" fill="#A2474E" opacity=".65"/>
+        </svg>
+        <svg class="reveal-sprig right" viewBox="0 0 80 160" fill="none">
+          <path d="M72 152 C62 110 44 66 18 18" stroke="#C8AFA3" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M56 112 C72 106 76 92 70 82 C58 88 52 100 56 112Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+          <path d="M42 74 C24 70 16 56 20 44 C34 48 42 60 42 74Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+          <path d="M30 44 C42 38 44 26 38 18 C28 24 25 34 30 44Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width="1"/>
+          <circle cx="18" cy="18" r="4" fill="#A2474E" opacity=".65"/>
+        </svg>
+        <span class="reveal-spark s1" aria-hidden="true">✦</span>
+        <span class="reveal-spark s2" aria-hidden="true">✦</span>
+        <span class="reveal-spark s3" aria-hidden="true">✦</span>
+        <span class="reveal-seal" aria-hidden="true"><b>28 · 11 · 2024</b><small>— &nbsp; 28 · 12 · 2026 &nbsp; —</small></span>
+      </div>
+      <div class="stage-inner">
+        <div class="reveal-card">
+          <p class="reveal-kicker" id="reveal-kicker">25 MESES</p>
+          <div class="reveal-rule" id="reveal-rule"></div>
+          <p class="reveal-main" id="reveal-main" data-reveal>Y todavía te elegiría a vos❤️</p>
+        </div>
+        <div class="stage-actions">
+          <button class="btn btn-quiet" type="button" data-next="6">Y una última cosita…</button>
+        </div>
+      </div>
+    </section>
 
-      setTimeout(function () {
-        confetti({
-          particleCount: 140,
-          spread: 100,
-          origin: { x: 0.5, y: 0.45 },
-          colors: colors,
-          startVelocity: 35
-        });
-      }, 200);
+    <!-- 6 · MENSAJE FINAL -->
+    <section class="stage" data-stage="mensaje-final" aria-label="Mensaje final" aria-hidden="true">
+      <div class="stage-inner">
+        <article class="journal-card">
+          <span class="tape tape-card" aria-hidden="true"></span>
+          <span class="card-stamp" aria-hidden="true"><b>25</b><small>MESES</small></span>
+          <div class="card-head">
+            <p class="card-meta">Última hoja</p>
+            <svg class="card-sprig" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M6 38 C12 24 22 14 36 6" stroke="#C8AFA3" stroke-width="1.1"/>
+              <path d="M16 25 C8 23 6 16 9 12 C15 14 18 20 16 25Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width=".9"/>
+              <path d="M25 15 C33 14 37 8 35 3 C29 5 25 10 25 15Z" fill="#F2DCE0" stroke="#D9B8BC" stroke-width=".9"/>
+            </svg>
+          </div>
+          <p class="reveal-text" data-reveal style="--reveal-step: 34ms;">Y bueno, mi amor, no quiero hacerte una carta de mil páginas , solamente quería recordarte lo importante que sos para mí y quiero agradecerte por estos 25 meses y decirte que espero que todavía nos queden muchísimos momentos bonitos por compartir. Me encanta tenerte conmigo siempre </p>
+          <svg class="flourish" viewBox="0 0 64 12" fill="none" aria-hidden="true">
+            <path d="M2 6 H24 M40 6 H62 M32 1 C28 4 28 8 32 11 C36 8 36 4 32 1Z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </article>
+      </div>
+    </section>
 
-      setTimeout(function () {
-        confetti({
-          particleCount: 80,
-          spread: 60,
-          origin: { x: 0.15, y: 0.5 },
-          colors: colors,
-          startVelocity: 25
-        });
-        confetti({
-          particleCount: 80,
-          spread: 60,
-          origin: { x: 0.85, y: 0.5 },
-          colors: colors,
-          startVelocity: 25
-        });
-      }, 450);
+    <!-- 7 · CIERRE (pantalla completamente limpia) -->
+    <section class="stage closing-stage" data-stage="cierre" aria-label="Cierre" aria-hidden="true">
+      <div class="stage-inner">
+        <p class="closing-title">Siempre vos, mi niña</p>
+        <p class="closing-love">Te amo muchísimo. 🤍</p>
+        <div class="closing-divider"></div>
+        <p class="closing-date">28 · 11 · 2024 — 28 · 12 · 2026</p>
+      </div>
+    </section>
 
-      setTimeout(function () {
-        confetti({
-          particleCount: 60,
-          spread: 50,
-          origin: { x: 0.5, y: 0.3 },
-          colors: colors,
-          startVelocity: 20
-        });
-      }, 700);
-    }
+  </main>
 
-    function createMusicPlayer() {
-      var container = document.getElementById('music-player');
-      container.innerHTML = '';
-      var frame = document.createElement('iframe');
-      frame.style.width = '0';
-      frame.style.height = '0';
-      frame.style.border = 'none';
-      frame.style.position = 'absolute';
-      frame.style.visibility = 'hidden';
-      frame.src = 'https://www.youtube.com/watch?v=einn_UJgGGM&list=RDeinn_UJgGGM&start_radio=1YnOmM&rel=0';
-      frame.allow = 'autoplay';
-      frame.title = 'Reproductor de música';
-      container.appendChild(frame);
-      isPlaying = true;
-      musicStarted = true;
-      var btn = document.getElementById('music-toggle');
-      btn.textContent = '🔊';
-      btn.classList.add('playing');
-    }
+  <button class="reset-btn" id="reset-btn" type="button" aria-label="Reiniciar toda la experiencia">Empezar de nuevo</button>
 
-    function startMusic() {
-      if (musicStarted) return;
-      createMusicPlayer();
-    }
-
-    function toggleMusic() {
-      if (isPlaying) {
-        document.getElementById('music-player').innerHTML = '';
-        isPlaying = false;
-        var btn = document.getElementById('music-toggle');
-        btn.textContent = '🎵';
-        btn.classList.remove('playing');
-      } else {
-        createMusicPlayer();
-      }
-    }
-
-    function showToast(message) {
-      var toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(function () {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-
-    createFloatingElements();
-    createSparkles();
-  </script>
-
+  <script src="puzzle.js"></script>
+  <script src="navigation.js"></script>
 </body>
 </html>
